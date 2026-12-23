@@ -1,3 +1,8 @@
 __pycache__/
 *.pyc
 *.zip
+
+/LMS-Teslim/
+/FIM_Lab/
+/baseline.json
+/report.json

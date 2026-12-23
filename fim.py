@@ -1,6 +1,7 @@
 import hashlib
 import os
 import json
+import sys
 from datetime import datetime
 
 LAB_DIR = "FIM_Lab_64"
@@ -117,8 +118,9 @@ def main():
         else:
             generate_report()
 
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, KeyError, TypeError) as error:
         print("Hata:", error)
+        sys.exit(1)
 
 
 if __name__ == "__main__":
