@@ -1,0 +1,25 @@
+{
+    "scan_time": "2026-12-23T13:38:58.656884",
+    "directory": "FIM_Lab_64",
+    "total_findings": 3,
+    "findings": [
+        {
+            "file": "logs_64.txt",
+            "status": "DELETED",
+            "severity": "High",
+            "öneri": "Dosyanin silinme nedenini arastirin."
+        },
+        {
+            "file": "config_64.txt",
+            "status": "MODIFIED",
+            "severity": "High",
+            "öneri": "Dosya degisikligini inceleyin."
+        },
+        {
+            "file": "unknown_64.txt",
+            "status": "ADDED",
+            "severity": "Medium",
+            "öneri": "Yeni dosyanin kaynagini dogrulayin."
+        }
+    ]
+}

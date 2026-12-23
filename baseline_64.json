@@ -1,0 +1,9 @@
+{
+    "scan_time": "2026-12-23T13:37:44.760991",
+    "directory": "FIM_Lab_64",
+    "files": {
+        "logs_64.txt": "873c76801aa8684285d67c6d5990275e08f6178e71d271fc1a5e6630b6ae3a34",
+        "config_64.txt": "5e48705132325c60fe63c04e11c86b6bbef1cf14ec2fc6a3e4efabce4dfde620",
+        "test_64.txt": "b4325ed47f791077a55e7ba71aabd7cc43c6a0a9f0ae2cd4e9a35c79c8acc0d4"
+    }
+}
