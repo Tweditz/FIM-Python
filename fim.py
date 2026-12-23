@@ -6,7 +6,8 @@ from datetime import datetime
 
 LAB_DIR = "FIM_Lab_64"
 BASELINE_FILE = "baseline_64.json"
-REPORT_FILE = "report_64.json"
+SCRIPT_NAME = os.path.splitext(os.path.basename(__file__))[0]
+REPORT_FILE = "report_64.json" if SCRIPT_NAME == "fim" else SCRIPT_NAME + "_cikti.json"
 
 
 def calculate_hash(file_path):
@@ -22,6 +23,8 @@ def calculate_hash(file_path):
             sha256.update(data)
 
     return sha256.hexdigest()
+
+
 def scan_directory(directory):
     if not os.path.isdir(directory):
         raise FileNotFoundError("Izlenecek klasor bulunamadi.")
@@ -71,7 +74,7 @@ def compare_files():
                 "file": filename,
                 "status": "DELETED",
                 "severity": "High",
-                "öneri": "Dosyanin silinme nedenini arastirin."
+                "öneri": "Dosyanın silinme nedenini araştırın."
             })
 
         elif old_files[filename] != current_files[filename]:
@@ -79,7 +82,7 @@ def compare_files():
                 "file": filename,
                 "status": "MODIFIED",
                 "severity": "High",
-                "öneri": "Dosya degisikligini inceleyin."
+                "öneri": "Dosya değişikliğini inceleyin."
             })
 
     for filename in current_files:
@@ -88,7 +91,7 @@ def compare_files():
                 "file": filename,
                 "status": "ADDED",
                 "severity": "Medium",
-                "öneri": "Yeni dosyanin kaynagini dogrulayin."
+                "öneri": "Yeni dosyanın kaynağını doğrulayın."
             })
 
     return findings
@@ -107,14 +110,46 @@ def generate_report():
     with open(REPORT_FILE, "w", encoding="utf-8") as file:
         json.dump(report, file, indent=4, ensure_ascii=False)
 
-    print("Rapor basariyla olusturuldu.")
+    labels = {"DELETED": "Silindi", "MODIFIED": "Değiştirildi", "ADDED": "Eklendi"}
+    print("Referans kaydına göre değişiklikler")
+    if not findings:
+        print("Değişiklik tespit edilmedi.")
+    for item in findings:
+        status = item["status"]
+        print(f"[{status}] {item['file']} - {labels[status]} ({item['severity']})")
+        print("  Öneri:", item["öneri"])
+    print("Rapor:", REPORT_FILE)
     print("Toplam bulgu:", len(findings))
+
+
+def create_demo_lab():
+    os.makedirs(LAB_DIR)
+
+    demo_files = {
+        "config_64.txt": "Konfigurasyon ID: 64\n",
+        "logs_64.txt": "Sistem kayit numarasi: 64\n",
+        "test_64.txt": "Butunluk test numarasi: 64\n"
+    }
+
+    for filename, content in demo_files.items():
+        file_path = os.path.join(LAB_DIR, filename)
+
+        with open(file_path, "x", encoding="utf-8") as file:
+            file.write(content)
+
+    print("Ornek laboratuvar ortami olusturuldu.")
 
 
 def main():
     try:
+        os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
         if not os.path.exists(BASELINE_FILE):
+            if not os.path.exists(LAB_DIR):
+                create_demo_lab()
+
             create_baseline()
+            print("Degisiklikleri tespit etmek icin dosyalari degistirip tekrar calistirin.")
         else:
             generate_report()
 
